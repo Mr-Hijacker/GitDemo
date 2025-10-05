@@ -1,0 +1,64 @@
+Steps to create a new framework for java selenium automation:-
+----------------------------------------------------
+
+First create a new project by selecting maven.
+click on "create a simple project without maven".
+now click next button and provide group id and artifact id.
+	eg:- Group id:- com.ibm, com.uidai, com.tata
+		 artifact id:- testAutomationFramework, StageAuto.
+		 
+now click on finish button.
+----------------------
+Folder Structure:- 
+----------------------
+In SRC/Test/java folder we will be creating
+1. baseclass package and Test classes package.
+2. Utility package will also be created here
+
+In src/test/resources folder we will be creating:- 
+1. Testdata package for storing external resource files like property files etc.
+2. Config files package, logs package and reports package will be created here.
+
+-------------------------------------
+Add dependencies in the pom.xml file
+-------------------------------------
+Selenium java
+Test NG
+Report NG
+Log4j core
+Log4j api
+Apache POI Common
+
+------------------------------------------------------
+Orange hrm Demo website Automation Test Cases
+------------------------------------------------------
+
+Test Scenario 1:- Admin page
+-------------------
+a. After logging into web application go to admin page, search a existing user and check/verify whether user dispays or not. - Done
+b. Add a user and check whether added user is present or not.
+c.verify whether added user is able to login or not.
+
+Test Scenario 2:- PIM Module
+-------------------
+a. After logging into web application go to pim page, search a existing user and check/verify whether user dispays or not.
+b. Add a user and check whether added user is present or not.
+
+Test Scenario 3:- 
+--------------------
+a. Go to recruit page and get the count for candidates for QA lead job title and vacancy for senior QA lead.
+b. Add a candidate.
+
+Test Scenario 4:- 
+--------------------
+a. Go to myInfo page and add some personal details and save.
+b. Add some contact details and save.
+
+Test Scenario 5:- 
+--------------------
+a. Go to maintenance page login with admin access and download a user record.
+
+
+Test Scenario 6:-
+--------------------
+a. Change the password of the current user and check user able to login with the changed password.

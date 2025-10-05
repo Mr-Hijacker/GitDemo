@@ -1,0 +1,217 @@
+Why to use webdriver driver and not chromedriver driver?
+
+ans:- 1. because webdriver is an interface and chromedriver is a class and implimenting and we want to refer only webdriver implimented methods.
+2. chromedriver driver might not work in some other browsers if the driver reference variable is accessing personal chromedriver class methods.
+
+Note:- System.setProperty() is used where in we set the global level system properties so that way your script knows where to look for the chrome driver.
+
+system.setProperty() methods takes two values that is "key" and "value".
+
+In key we have top mention "webdriver.chrome.driver" so is the global level property. Now we have to set the path for the externally downloaded  .exe file.
+
+
+Note:- shortcut key to format the code in eclipse is ctrl+shift+f
+
+-------------------
+Debugging
+-------------------
+
+if you want to execute the code line by line with your permission then you can debug the code.
+
+Steps:- 
+1. find the line number where you have to pause the execution of the script.
+2. hover the cursor of the mouse there and right click from mouse and click togle breakpoint button.
+3. now you can run your code by clicking debug button and run as java application.
+4. your code will start to get executed and pause at the place where you have marked the toggle breakpoint.
+5. from there on wards you can start by clicking the f6 button ie:- step ovder button so that each line of code will get executed by your wish.
+6. once you have completed your debugging you can normally complete the execution of the program by clicking the run button.
+----------------
+Q1 In your automation framework if the dont want to execute few test methods then how will you do it?
+when using testng?
+ans. a) use include and exclude tags which comes under methods tag and mention the name of the method that must not execute and by doing so that particular method will not get executed.
+
+example for exclude tag:- 
+		<classes>
+			<class name="packagename.classname">
+			<exclude name="methodname" />
+			</class>
+		 <classes>
+		 
+	b) you can also use include tag where in the method name present in the include tag only will get executed. We use it when we cannot exclude around 98 test methods.
+	
+example for include tag:- 
+		<classes>
+			<class name="packagename.classname">
+			<include name="methodname" />
+			</class>
+		 <classes>
+		 
+	c) if we dont want to execute testcases belonging to specific module then we can also use regular expression when providing the name of the methods in include and exclude tags.
+	
+example for regular expression tag:- 
+		<classes>
+			<class name="packagename.classname">
+			<exclude name="methodname.*" />
+			</class>
+		 <classes>
+		 
+Q2 how to execute only one specific package when using testng?
+ans.
+we can do this by simply using package tag and mention the package name. By doing so the testclasses present in that package will get executed.
+
+example:- <suite name="provide anyname">
+			<test name="provide any name">
+				<packages>
+					<package name="package name" />
+				</packages>
+			</test>
+		  </suite>
+		  
+Q3. what is before test and after test annotations in testng?
+ans
+
+if we want to execute one method before the execution of all the test methods in the class then we use @beforetest annotaion where in first @beforetest annotated method will get executed first and then rest of the @test methods will get executed of that class. 
+
+same way if want a test method to be executed at the last after the execution of @testmethods in the class then we can use @aftertest annotation where in @aftertest annotated method will get executed at last after the execution of all the @test methods of that class.
+
+Order of execution:- @BeforeTest annotation gets executed before the exeution of all testmethods of the class where it is called and @AfterTest annotation gets executed after the exeution of all testmethods of the class where it is used.
+
+Q4. what is beforesuite and aftersuite annotations in testng?
+ans
+
+when we want to execute a program before the execution of any testclass and testmethods then we go for @Beforesuite and @AfterSuite annotations.
+Order of execution:- @BeforeSuite annotation gets executed before the exeution of all testclasses and testmethods and will be executed once.
+@AfterSuite annotation gets executed after the exeution of all testclasses and testmethods will be executed once.
+
+Q5. what is beforeMethod and aftermethod annotations in testng?
+ans
+
+when we want to execute a some preconditions before and after the execution of every testmethod then we go for @Beforemethod and @Aftermethod annotations.
+Order of execution:- @BeforeMethod annotation gets executed before the exeution of every testmethods.
+@AfterMethod annotation gets executed after the execution of every testmethods.
+
+Q6. what is beforeClass and afterClass annotations in testng?
+ans
+
+when we want to execute a some preconditions before and after the execution of that testclass then we go for @Beforeclass and @Afterclass annotations.
+Order of execution:- @Beforeclass annotation gets executed before the exeution of all testmethods of that class.
+@AfterClass annotation gets executed after the execution of all testmethods of that class.
+
+order of execution:- 
+Beforesuite - will get executed once at first
+BeforeTest
+Beforeclass
+Beforemethod - will get exeuted before every test method
+Aftermethod - will get exeuted after every test method
+Afterclass
+AfterTest
+Aftersuite - will get executed once at last
+
+Q7. if a client want to execute only 40 testcases out of 100 then how will you do it?
+ans.
+By Using groups attribute i will group the test methods which has to be executed and update the group name in the testng xml file.
+
+example:- we can use both include and exclude
+if we use include then it will run groups testcases
+if we use exclude then it will not run groups testcases
+<suite name="My Suite">
+
+	<groups>
+		<run>
+			<include name="Smoke" />
+			<exclude name="Smoke" />
+		</run>
+	</groups>
+
+	<test thread-count="5" name="My Classes">
+		<classes>
+			<class name="DefaultTwo.Dayone" />
+			<class name="DefaultTwo.Daytwo" />
+		</classes>
+	</test>
+</suite>
+
+Q8. What is parameterisation? and when do we use it?
+ans.
+paramaterisation is a process to pass values to the test method using testng.xml file.
+whenever we have a global variable or some testdata that is required for a particular test method then we can use the parameterisation.
+
+example:- 
+in testng.xml file we shuold add the below line of code after suitetag and before testtag.
+<parameter name="URL" value="helloworld.com">
+
+now using Parameters tag we can call the parameter from testng.xml file to the respective test method
+@Parameters({"URL"})
+@Test
+public void name(String anyname){
+System.out.println(anyname);
+}
+
+Q9. what are testng listeners?
+ans.
+testng listeners listens to our testcases when it hears one testcase is failed then it will invoke one particular method,
+when it will listen that testcase is success then it will invoke other method.
+
+Q10. How to print testcase name which is failing?
+ans.
+add "result.getName()" to the print statement in the listeners class for onTestfailed listener.
+
+example:- 
+@Override
+	public void onTestFailure(ITestResult result) {
+		// TODO Auto-generated method stub
+		ITestListener.super.onTestFailure(result);
+		System.out.println("uh oh error please check logs !!!!!!!!!!1"+result.getName());
+	}
+	
+	
+How to create a maven prject?
+ans.
+
+1. create a maven project by filtering archetype as "archetype-quickstart"
+2. now select the archetype whose group id is "arg.apache.maven.archetypes" and artifactid is "maven-archetype-quickstart"
+3. Artifact id is the project name "seleniumFrameworkDesign".
+4. Group id is the upper hierarchy than the archetype id "company name".
+
+	Group id:- amazon
+	artifact id:- cart
+	
+5. After providing both group id and artifact id click on finish button.
+
+pom.xml file is generated by default when we create a maven project.
+
+in pom.xml file we will be providing the maven repositories like "selenium java","testng","apache poi", "webdriver manager" and many more
+
+
+Note:- whenever using resuable components class we have to always extend the pom classes to resuable components class(making reusable components class as parent class) and then send driver knowledge to resuable components class as this class will not be having knowledge of the driver.
+
+super(driver) from pom class constructer
+
+when declaring the method in ResuableComponentsClass use By class variable to send the variable name.
+example program:- 
+-------------------
+//method declared using byclass variablename as formal argument//in reusableComponentsClass
+public void waitForElementToBePresent(By findBy) {
+		WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(5));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(findBy));
+		//providing the ByClass variable name.
+	}
+	
+//in pom class if we are calling the reusablecomponenetsmethod then we have to pass Byclass variable name to the called method.
+Syntax:- 
+--------
+By Variablename = By.Locatorname("WebElement");
+eg:-
+-----
+By anyvariablename = By.cssSelector(".mb3");
+
+public void getElement(){
+waitForEelementToBePresent(anyvariablename);
+return webElement;
+}
+
+Note:- We cannot apply pagefactory within webelement.findElement also we cannot use validations in page object model we have to use it in testclass itself.
+------------------------------------
+System.getProperty("user.dir"):-
+------------------------------------
+In Java Selenium automation, System.getProperty("user.dir") is a handy way to retrieve the current working directory of your project at runtime. This is especially useful when you're dealing with relative paths—for example, when setting up browser drivers or accessing configuration files.
